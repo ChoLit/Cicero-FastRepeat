@@ -7,6 +7,7 @@ A community modification of [Cicero Word Generator](https://github.com/akeshet/C
 ## 选择版本
 
 - **v4.0.0** 为已在一套 NI 系统上运行的 FastRepeat 基线。
+- **v4.1.0-rc.1** 为分项计时预发布版，尚未完成实机验证。
 - 具体变化和验证范围见 [CHANGELOG.md](CHANGELOG.md)。版本号只用于本分支，保留兼容性所需的原程序集标识。
 
 ## 构建与测试

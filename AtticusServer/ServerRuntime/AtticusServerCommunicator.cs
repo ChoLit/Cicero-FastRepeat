@@ -150,6 +150,7 @@ namespace AtticusServer
                         host.messageLog(host, new MessageEvent("Fast repeat: prior sequence confirmed, no sequence upload."));
                     }
                     else if (!host.setSequence(full)) return null;
+                    host.selectionAt = host.FromMasterDone();
                     host.repeatTicket = Guid.NewGuid().ToString("N");
                     host.repeatIteration = iteration;
                     host.repeatStarted = false;
@@ -211,6 +212,13 @@ namespace AtticusServer
         private volatile bool eligibleAfterRun;
         private volatile bool triggeredForReuse;
         private long masterDoneTicks;
+        private long endResultAt, timestampAt, settingsAt, selectionAt;
+        private string cleanupDetails;
+        private long FromMasterDone()
+        {
+            long done = Interlocked.Read(ref masterDoneTicks);
+            return done == 0 ? -1 : (System.Diagnostics.Stopwatch.GetTimestamp()-done)*1000/System.Diagnostics.Stopwatch.Frequency;
+        }
 
         private bool CanRetainOutputs()
         {
@@ -453,6 +461,8 @@ namespace AtticusServer
             lock (remoteLockObj)
             {
                 repeatStarted = false;
+                timestampAt = FromMasterDone();
+                settingsAt = selectionAt = -1;
                 runTime = timeStamp;
                 return;
             }
@@ -556,7 +566,9 @@ namespace AtticusServer
                     }
 
                     long compareMs = timer.ElapsedMilliseconds;
+                    var retainTimer = System.Diagnostics.Stopwatch.StartNew();
                     bool retain = CanRetainOutputs();
+                    double retainMs = retainTimer.Elapsed.TotalMilliseconds;
                     bool previousHit = samples.Unchanged;
                     if (!stopAndCleanupTasks(retain, previousHit))
                     {
@@ -1052,6 +1064,10 @@ namespace AtticusServer
                         "NI timing ms: check={0}, stop={1}, build/write={2}, other={3}, GC={4}, total={5}, taskReuse={6}",
                         compareMs, cleanupMs-compareMs, niMs-cleanupMs, otherMs-niMs,
                         timer.ElapsedMilliseconds-otherMs, timer.ElapsedMilliseconds, retain)));
+                    if (retain && selectionAt >= 0 && repeatTicket != null)
+                        messageLog(this, new MessageEvent(String.Format(
+                            "Repeat detail ms: retainCheck={0:F2}{1} | cumulative from Done: result={2} timestamp={3} settings={4} selected={5} prepared={6}",
+                            retainMs, cleanupDetails, endResultAt, timestampAt, settingsAt, selectionAt, FromMasterDone())));
                     messageLog(this, new MessageEvent("Output tasks prepared."));
 
 
@@ -1302,6 +1318,7 @@ namespace AtticusServer
                 }
 
                 repeatStarted = false;
+                endResultAt = FromMasterDone();
                 eligibleAfterRun = triggeredForReuse && !taskErrorsDetected && clockFinished;
                 triggeredForReuse = false;
                 return (!taskErrorsDetected);
@@ -2119,6 +2136,7 @@ namespace AtticusServer
                 try
                 {
                     messageLog(this, new MessageEvent("Received settings."));
+                    settingsAt = FromMasterDone();
                     this.settings = settings;
 
                     findMyChannels();
@@ -2184,6 +2202,8 @@ namespace AtticusServer
             try
             {
                 bool ans = true;
+                var details = new System.Text.StringBuilder();
+                var watch = System.Diagnostics.Stopwatch.StartNew();
 
                 if (fpgaTasks != null)
                 {
@@ -2201,7 +2221,9 @@ namespace AtticusServer
                 {
                     try
                     {
+                        watch.Restart();
                         variableTimebaseClockTask.Stop();
+                        details.AppendFormat(" master={0:F2}",watch.Elapsed.TotalMilliseconds);
                     }
                     catch (Exception e)
                     {
@@ -2236,7 +2258,9 @@ namespace AtticusServer
                     {
                         try
                         {
+                            watch.Restart();
                             daqMxTasks[dev].Stop();
+                            details.AppendFormat(" {0}={1:F2}",dev,watch.Elapsed.TotalMilliseconds);
                         }
                         catch (Exception e)
                         {
@@ -2262,10 +2286,12 @@ namespace AtticusServer
                 }
 
 
+                watch.Restart();
                 if (computerClockProvider != null)
                     if (computerClockProvider.ClockStatus== DataStructures.Timing.SoftwareClockProvider.Status.Running)
                         computerClockProvider.AbortClockProvider();
                 computerClockProvider = null;
+                details.AppendFormat(" softwareClock={0:F2}",watch.Elapsed.TotalMilliseconds);
 
                 if (clockBroadcaster != null)
                     clockBroadcaster = null;
@@ -2300,7 +2326,9 @@ namespace AtticusServer
 
                 //   resetAllDevices();
 
+                watch.Restart();
                 if (!skipCollection) System.GC.Collect();
+                cleanupDetails = details.AppendFormat(" collection={0:F2}",watch.Elapsed.TotalMilliseconds).ToString();
 
                 if (retain && taskErrorsDetected) ans = false;
                 taskErrorsDetected = false;

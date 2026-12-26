@@ -1,3 +1,9 @@
+## v4.1.0-rc.1 — 2026-12-26
+
+- Instrumented AtticusServer/ServerRuntime/AtticusServerCommunicator.cs and updated the server mock. The original stop order and trigger checks remain in place.
+- Repeat detail ms reports individual Stop durations, software clock cleanup and collection. Values after cumulative from Done share one origin and must not be added together.
+- Diagnostics are pending hardware verification. Keep the V4 client and shared DLL for this server-only change.
+
 ## v4.0.0 — 2026-12-26
 
 Initial source import of the lab-modified application, based on Aviv Keshet's Cicero Word Generator. The exact upstream base commit and earlier local edit dates are unknown. This is the date of the FastRepeat source release.

@@ -25,6 +25,8 @@ class AtticusServerCommunicator {
  SequenceData sequence;
  bool setSequence(SequenceData s){sequence=s;return true;}
  void messageLog(object source,MessageEvent e){}
+ long selectionAt;
+ long FromMasterDone(){return 1;}
  // INSERT
  static void Main(string[] args){
  try{
