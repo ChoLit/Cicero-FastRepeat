@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the original Cicero paper and identify the FastRepeat tag or commit used in your experiment."
+title: Cicero-FastRepeat
+type: software
+authors:
+  - name: "Cicero-FastRepeat contributors"
+repository-code: "https://github.com/ChoLit/Cicero-FastRepeat"
+license: GPL-3.0-or-later
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Keshet
+      given-names: Aviv
+    - family-names: Ketterle
+      given-names: Wolfgang
+  title: "A distributed, graphical user interface based, computer control system for atomic physics experiments"
+  journal: "Review of Scientific Instruments"
+  volume: 84
+  issue: 1
+  start: "015105"
+  year: 2013
+  doi: "10.1063/1.4773536"
