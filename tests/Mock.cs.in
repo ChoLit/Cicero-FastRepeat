@@ -1,0 +1,53 @@
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using System.Runtime.Remoting;
+using System.Runtime.Remoting.Channels;
+using System.Runtime.Remoting.Channels.Tcp;
+using DataStructures;
+using CiceroRepeat;
+class AtticusServerCommunicator {
+ class DeviceSettings {public enum SampleClockSource {External}; public SampleClockSource MySampleClockSource=SampleClockSource.External; public bool DeviceEnabled=true,UsingVariableTimebase=true;}
+ class Config {
+ public bool FastRepeat=true,ReuseNiSamples=true,ReuseNiTasks=true,ReceiveNetworkClock=false,BroadcastNetworkClock=false;
+ public string DeviceToSyncSoftwareTimedTasksTo="";
+ public Dictionary<string,DeviceSettings> myDevicesSettings=new Dictionary<string,DeviceSettings>{{"AO",new DeviceSettings()}};
+ }
+ Config serverSettings=new Config();
+ object settings=new object(),remoteLockObj=new object(),variableTimebaseClockTask=new object();
+ DateTime runTime=new DateTime(12345);
+ bool eligibleAfterRun=true,clockFinished=true,taskErrorsDetected=false,analogInCardDetected=false;
+ List<int> fpgaTasks=null,gpibTasks=new List<int>(),rfsgTasks=new List<int>(),rs232Tasks=new List<int>();
+ class Fake { public Fake Stream {get{return this;}} public long TotalSamplesGeneratedPerChannel=1550;}
+ Dictionary<string,Fake> daqMxTasks=new Dictionary<string,Fake>{{"AO",new Fake()}};
+ Dictionary<string,long> expectedNumberOfSamplesGenerated=new Dictionary<string,long>{{"AO",1552}};
+ SequenceData sequence;
+ bool setSequence(SequenceData s){sequence=s;return true;}
+ void messageLog(object source,MessageEvent e){}
+ // INSERT
+ static void Main(string[] args){
+ try{
+ var h=new AtticusServerCommunicator();
+ var svc=new RepeatService(h);
+ string t=svc.SelectSequence(12345,0,null,new SequenceData());
+ h.repeatStarted=true;
+ if(svc.Completion(t)!=1 || svc.Completion("bad")!=-1)throw new Exception("confirmation");
+ h.clockFinished=false;
+ if(svc.Completion(t)!=2 ||svc.SelectSequence(12345,0,t,null)!=null)throw new Exception("waiting");
+ h.clockFinished=true;h.daqMxTasks["AO"].TotalSamplesGeneratedPerChannel=1548;
+ if(svc.Completion(t)!=2)throw new Exception("count");
+ h.daqMxTasks["AO"].TotalSamplesGeneratedPerChannel=1550;h.rs232Tasks.Add(1);
+ if(svc.Completion(t)!=0 ||svc.SelectSequence(12345,0,t,null)!=null)throw new Exception("visa");
+ h.rs232Tasks.Clear();h.taskErrorsDetected=true;
+ if(svc.Completion(t)!=-1)throw new Exception("failure");
+ h.taskErrorsDetected=false;
+ if(svc.SelectSequence(12345,1,t,null)!=null ||svc.SelectSequence(12345,0,t,null)==null || svc.SelectSequence(12345,0,t,null)!=null)throw new Exception("ticket");
+ var ch=new TcpServerChannel(new Hashtable{{"port",0},{"bindTo","127.0.0.1"},{"machineName","127.0.0.1"}},null);
+ ChannelServices.RegisterChannel(ch,false);
+ RemotingServices.Marshal(svc,RepeatLink.Route,typeof(RepeatLink));
+ File.WriteAllText(args[0],ch.GetUrlsForUri(RepeatLink.Route)[0]);
+ for(int i=0;i<400&&!File.Exists(args[0]+".stop");i++)System.Threading.Thread.Sleep(50);
+ }catch(Exception e){File.WriteAllText(args[0]+".err",e.ToString());Environment.Exit(1);}
+ }
+}

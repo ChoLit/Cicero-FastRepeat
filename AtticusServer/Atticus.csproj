@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{88DA2EF3-B748-43AB-8279-F22293844E29}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AtticusServer</RootNamespace>
+    <AssemblyName>AtticusServer</AssemblyName>
+    <ApplicationIcon>Resources\athens_parthenon1.ico</ApplicationIcon>
+    <StartupObject>AtticusServer.AtticusServer</StartupObject>
+    <ManifestCertificateThumbprint>A3D7A915139100CF2361647FBA74147397273EC3</ManifestCertificateThumbprint>
+    <ManifestKeyFile>Atticus_TemporaryKey.pfx</ManifestKeyFile>
+    <GenerateManifests>false</GenerateManifests>
+    <SignManifests>false</SignManifests>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.26.0.0</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release-x86|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release-x86\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release-x64|AnyCPU'">
+    <OutputPath>bin\Release-x64\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="libFrontPanel-csharp, Version=5.2.11.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\libFrontPanel-csharp.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.Common, Version=19.0.40.49152, Culture=neutral, PublicKeyToken=dc6ad606294fc298, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\National Instruments\Measurement Studio\DotNET\v4.0\AnyCPU\NationalInstruments.Common 19.0.40\NationalInstruments.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.DAQmx, Version=19.6.40.1, Culture=neutral, PublicKeyToken=dc6ad606294fc298, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\National Instruments\MeasurementStudioVS2010\DotNET\Assemblies (64-bit)\Current\NationalInstruments.DAQmx.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.NI4882, Version=13.0.45.161, Culture=neutral, PublicKeyToken=4febd62461bf11a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\Microsoft.NET\assembly\GAC_MSIL\NationalInstruments.NI4882\v4.0_13.0.45.161__4febd62461bf11a4\NationalInstruments.NI4882.dll</HintPath>
+    </Reference>
+    <Reference Include="NationalInstruments.VisaNS, Version=13.0.45.167, Culture=neutral, PublicKeyToken=4febd62461bf11a4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Windows\Microsoft.NET\assembly\GAC_MSIL\NationalInstruments.VisaNS\v4.0_13.0.40.167__dc6ad606294fc298\NationalInstruments.VisaNS.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Remoting" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AtticusSplashForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="AtticusSplashForm.Designer.cs">
+      <DependentUpon>AtticusSplashForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DaqmxBrowser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DaqmxBrowser.Designer.cs">
+      <DependentUpon>DaqmxBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainServerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainServerForm.Designer.cs">
+      <DependentUpon>MainServerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="AtticusServer.cs" />
+    <Compile Include="HardwareChannelsBrowser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HardwareChannelsBrowser.Designer.cs">
+      <DependentUpon>HardwareChannelsBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Wrappers\NiSync.cs" />
+    <EmbeddedResource Include="AtticusSplashForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>AtticusSplashForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="DaqmxBrowser.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>DaqmxBrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainServerForm.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>MainServerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HardwareChannelsBrowser.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>HardwareChannelsBrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ServerSettingsBrowser.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>ServerSettingsBrowser.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="ServerRuntime\AnalogInLogTime.cs" />
+    <Compile Include="ServerRuntime\AnalogInChannels.cs" />
+    <Compile Include="ServerRuntime\AnalogInNames.cs" />
+    <Compile Include="ServerRuntime\AtticusServerCommunicator.cs" />
+    <Compile Include="ServerRuntime\DataTableHelper.cs" />
+    <Compile Include="ServerRuntime\FpgaTimebaseTask.cs" />
+    <Compile Include="ServerRuntime\RfsgTask.cs" />
+    <Compile Include="..\TcpIpVisaResource.cs"><Link>TcpIpVisaResource.cs</Link></Compile>
+    <Compile Include="ServerRuntime\VisaSessions.cs" />
+    <Compile Include="ServerRuntime\SampleCache.cs" />
+    <Compile Include="ServerRuntime\RS232Task.cs" />
+    <Compile Include="ServerRuntime\DaqMxTaskGenerator.cs" />
+    <Compile Include="ServerRuntime\GpibTask.cs" />
+    <Compile Include="ServerRuntime\SerialPortSettings.cs" />
+    <Compile Include="ServerRuntime\TerminalPair.cs" />
+    <Compile Include="ServerSettingsBrowser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ServerSettingsBrowser.Designer.cs">
+      <DependentUpon>ServerSettingsBrowser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ServerStructures\DeviceSettings.cs" />
+    <Compile Include="ServerStructures\GpibRampCommandConverter.cs" />
+    <Compile Include="ServerStructures\ServerSettings.cs" />
+    <Compile Include="ServerStructures\ServerStructures.cs" />
+    <Compile Include="Wrappers\niRFSG.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DataStructures\DataStructures.csproj">
+      <Project>{07B67011-62AB-43E3-80F6-E00BCBFF8558}</Project>
+      <Name>DataStructures</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\athens_parthenon1.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AtticusV1BetaSplash.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\AtticusSplash.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent />
+  </PropertyGroup>
+</Project>
